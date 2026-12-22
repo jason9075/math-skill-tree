@@ -37,3 +37,5 @@ main.wrap{padding-top:10px}
 @media(max-width:475px){.hero .graph-actions button{font-size:.68rem;padding:4px 6px}.hero .zoom-tools span{font-size:.66rem}.hero .zoom-tools button{min-width:24px}.hero .filters{display:grid;grid-template-columns:minmax(0,1fr) auto}.hero .top-controls{gap:5px}}
 
 button:disabled{opacity:.45;cursor:default}
+
+.wiki-link{display:inline-flex;align-items:center;margin-top:12px;color:var(--aqua);font-size:.88rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}.wiki-link:hover{color:var(--gold)}.wiki-link:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:2px}

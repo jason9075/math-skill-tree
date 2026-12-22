@@ -8,7 +8,7 @@ An interactive, game-inspired map of the mathematics behind robotics, physics si
 
 - 62 skills organized across 15 mathematics courses, from precalculus to differential geometry and stochastic processes.
 - Bottom-up progression: select any node to highlight its prerequisites and subsequent skills.
-- Compact formula cards, course filters, bilingual search, and adjustable zoom.
+- Compact formula cards with a relevant Wikipedia article for every skill, course filters, bilingual search, and adjustable zoom.
 - Nord-inspired dark theme with emoji-based skill icons.
 - English by default, with a Traditional Chinese language toggle.
 - Mark skills as mastered; progress is saved locally in your browser.

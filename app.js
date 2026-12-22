@@ -18,6 +18,70 @@ const enNames={"functions": "Functions & trigonometry", "vector": "Vectors & dot
 const enBranches={"微積分": "Calculus", "多變量微積分": "Multivariable Calculus", "線性代數": "Linear Algebra", "微積分先修": "Precalculus", "解析幾何": "Analytic Geometry", "微分方程": "Differential Equations", "數值分析": "Numerical Analysis", "最佳化": "Optimization", "變分法": "Calculus of Variations", "機率與統計": "Probability & Statistics", "隨機過程": "Stochastic Processes", "抽象代數": "Abstract Algebra", "微分幾何": "Differential Geometry", "投影幾何": "Projective Geometry", "工程數學": "Engineering Mathematics"};
 const topicAliases={"functions": "", "vector": "", "derivative": "", "matrix": "", "integral": "", "partial": "", "taylor": "", "svd": "", "rotation": "", "chain": "", "fields": "", "ode": "", "jacobian": "", "lsq": "", "euler": "", "stability": "", "lagrange": "", "variational": "", "parts": "", "ik": "", "pde": "", "fd": "", "fem": "", "prob": "", "gauss": "", "covprop": "", "map": "", "nls": "", "gn": "", "robust": "", "lie": "李群 Lie", "so": "李群 Lie", "se": "李群 Lie", "exp": "李群 Lie", "pose": "李群 Lie", "project": "SLAM", "pnp": "SLAM", "epipolar": "SLAM", "icp": "SLAM", "factor": "SLAM", "posegraph": "SLAM", "ba": "SLAM", "ekf": "SLAM", "sample": "", "conditional": "", "rv": "", "moment": "", "joint": "", "markov": "", "bayesfilter": "SLAM", "clt": "", "group": "李群 Lie", "manifold": "李群 Lie", "complex": "傅立葉 Fourier", "ortho": "傅立葉 Fourier", "eulerformula": "傅立葉 Fourier", "fourierseries": "傅立葉 Fourier", "fouriertransform": "傅立葉 Fourier", "convolution": "傅立葉 Fourier", "dft": "傅立葉 Fourier", "fft": "傅立葉 Fourier", "sampling": "傅立葉 Fourier"};
 let language="en";try{if(localStorage.getItem("math-skill-language")==="zh")language="zh";}catch{}
+const wikipediaLinks=Object.freeze({
+ "functions": "https://en.wikipedia.org/wiki/Trigonometric_functions",
+ "vector": "https://en.wikipedia.org/wiki/Dot_product",
+ "derivative": "https://en.wikipedia.org/wiki/Derivative",
+ "matrix": "https://en.wikipedia.org/wiki/System_of_linear_equations",
+ "integral": "https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus",
+ "partial": "https://en.wikipedia.org/wiki/Gradient",
+ "taylor": "https://en.wikipedia.org/wiki/Taylor_series",
+ "svd": "https://en.wikipedia.org/wiki/Singular_value_decomposition",
+ "rotation": "https://en.wikipedia.org/wiki/Rigid_transformation",
+ "chain": "https://en.wikipedia.org/wiki/Chain_rule",
+ "fields": "https://en.wikipedia.org/wiki/Vector_calculus",
+ "ode": "https://en.wikipedia.org/wiki/Ordinary_differential_equation",
+ "jacobian": "https://en.wikipedia.org/wiki/Jacobian_matrix_and_determinant",
+ "lsq": "https://en.wikipedia.org/wiki/Moore%E2%80%93Penrose_inverse",
+ "euler": "https://en.wikipedia.org/wiki/Semi-implicit_Euler_method",
+ "stability": "https://en.wikipedia.org/wiki/Numerical_stability",
+ "lagrange": "https://en.wikipedia.org/wiki/Karush%E2%80%93Kuhn%E2%80%93Tucker_conditions",
+ "variational": "https://en.wikipedia.org/wiki/Euler%E2%80%93Lagrange_equation",
+ "parts": "https://en.wikipedia.org/wiki/Integration_by_parts",
+ "ik": "https://en.wikipedia.org/wiki/Inverse_kinematics",
+ "pde": "https://en.wikipedia.org/wiki/Partial_differential_equation",
+ "fd": "https://en.wikipedia.org/wiki/Finite_difference_method",
+ "fem": "https://en.wikipedia.org/wiki/Finite_element_method",
+ "prob": "https://en.wikipedia.org/wiki/Bayes'_theorem",
+ "gauss": "https://en.wikipedia.org/wiki/Multivariate_normal_distribution",
+ "covprop": "https://en.wikipedia.org/wiki/Propagation_of_uncertainty",
+ "map": "https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation",
+ "nls": "https://en.wikipedia.org/wiki/Non-linear_least_squares",
+ "gn": "https://en.wikipedia.org/wiki/Gauss%E2%80%93Newton_algorithm",
+ "robust": "https://en.wikipedia.org/wiki/Huber_loss",
+ "lie": "https://en.wikipedia.org/wiki/Lie_group",
+ "so": "https://en.wikipedia.org/wiki/Rotation_group_SO(3)",
+ "se": "https://en.wikipedia.org/wiki/Euclidean_group",
+ "exp": "https://en.wikipedia.org/wiki/Exponential_map_(Lie_theory)",
+ "pose": "https://en.wikipedia.org/wiki/Rigid_transformation",
+ "project": "https://en.wikipedia.org/wiki/Pinhole_camera_model",
+ "pnp": "https://en.wikipedia.org/wiki/Perspective-n-Point",
+ "epipolar": "https://en.wikipedia.org/wiki/Epipolar_geometry",
+ "icp": "https://en.wikipedia.org/wiki/Iterative_closest_point",
+ "factor": "https://en.wikipedia.org/wiki/Factor_graph",
+ "posegraph": "https://en.wikipedia.org/wiki/Simultaneous_localization_and_mapping",
+ "ba": "https://en.wikipedia.org/wiki/Bundle_adjustment",
+ "ekf": "https://en.wikipedia.org/wiki/Extended_Kalman_filter",
+ "sample": "https://en.wikipedia.org/wiki/Sample_space",
+ "conditional": "https://en.wikipedia.org/wiki/Conditional_probability",
+ "rv": "https://en.wikipedia.org/wiki/Random_variable",
+ "moment": "https://en.wikipedia.org/wiki/Expected_value",
+ "joint": "https://en.wikipedia.org/wiki/Joint_probability_distribution",
+ "markov": "https://en.wikipedia.org/wiki/Markov_property",
+ "bayesfilter": "https://en.wikipedia.org/wiki/Recursive_Bayesian_estimation",
+ "clt": "https://en.wikipedia.org/wiki/Central_limit_theorem",
+ "group": "https://en.wikipedia.org/wiki/Group_(mathematics)",
+ "manifold": "https://en.wikipedia.org/wiki/Differentiable_manifold",
+ "complex": "https://en.wikipedia.org/wiki/Complex_number",
+ "ortho": "https://en.wikipedia.org/wiki/Orthogonal_functions",
+ "eulerformula": "https://en.wikipedia.org/wiki/Euler's_formula",
+ "fourierseries": "https://en.wikipedia.org/wiki/Fourier_series",
+ "fouriertransform": "https://en.wikipedia.org/wiki/Fourier_transform",
+ "convolution": "https://en.wikipedia.org/wiki/Convolution_theorem",
+ "dft": "https://en.wikipedia.org/wiki/Discrete_Fourier_transform",
+ "fft": "https://en.wikipedia.org/wiki/Fast_Fourier_transform",
+ "sampling": "https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem"
+});
 const t=(zh,en)=>language==="zh"?zh:en;
 const nodeName=n=>t(n.name,enNames[n.id]||n.name);
 const branchName=b=>t(b,enBranches[b]||b);
@@ -235,6 +299,9 @@ function detail(){
  const f=E("div",undefined,"formula-box");f.append(E("div",formulaText(n).replace(/[;；]\s*/g,"\n"),"formula"));
  const close=button("✕",()=>{aside.hidden=true;},"detail-close");close.setAttribute("aria-label",t("關閉公式詳情","Close formula"));
  aside.replaceChildren(close,E("p",branchName(n.branch),"eyebrow"),title,f);
+ const wiki=E("a",t("Wikipedia 維基百科","Wikipedia"),"wiki-link");
+ wiki.href=wikipediaLinks[n.id];wiki.target="_blank";wiki.rel="noopener noreferrer";
+ wiki.setAttribute("aria-label",t("在維基百科閱讀 "+nodeName(n)+"（新分頁）","Read about "+nodeName(n)+" on Wikipedia (new tab)"));aside.append(wiki);
  const done=mastered.has(n.id);
  const control=button(done?t("已掌握 · 取消標記","Mastered · Undo"):t("標為已掌握","Mark mastered"),()=>{
   if(done)mastered.delete(n.id);else mastered.add(n.id);
