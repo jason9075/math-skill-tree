@@ -84,6 +84,62 @@ const wikipediaLinks=Object.freeze({
  "fft": "https://en.wikipedia.org/wiki/Fast_Fourier_transform",
  "sampling": "https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem"
 });
+// Symbol legend shown under the formula: [symbol, Chinese, English]. Skills with self-explanatory notation are omitted.
+const symbolNotes=Object.freeze({
+ "partial": [["∇f","梯度，指向 f 上升最快的方向","gradient, the direction of steepest ascent of f"],["∂f/∂xᵢ","只變動 xᵢ 時的變化率","rate of change when only xᵢ varies"]],
+ "taylor": [["h","偏離 x 的小位移","small offset from x"],["O(h³)","三階以上的餘項","remainder of third order and higher"]],
+ "rank": [["n","A 的行數（未知數個數）","number of columns of A (unknowns)"],["N(A)","零空間：所有滿足 Ax = 0 的 x","null space: all x with Ax = 0"],["Aᵀ","A 的轉置","transpose of A"]],
+ "svd": [["λ","特徵值","eigenvalue"],["v","特徵向量","eigenvector"],["U, V","左、右奇異向量組成的正交矩陣","orthogonal matrices of left / right singular vectors"],["Σ","奇異值組成的對角矩陣","diagonal matrix of singular values"]],
+ "rotation": [["p, p′","變換前、後的點","point before / after the transform"],["R","旋轉矩陣","rotation matrix"],["t","平移向量","translation vector"],["I","單位矩陣","identity matrix"]],
+ "chain": [["f","內層函數（先作用）","inner function (applied first)"],["g","外層函數（後作用）","outer function (applied second)"],["D","導數，即 Jacobian 矩陣","derivative, i.e. the Jacobian matrix"]],
+ "fields": [["u","向量場","vector field"],["f","純量場","scalar field"],["∇·","散度：向外流出的程度","divergence: net outflow"],["∇×","旋度：局部旋轉的程度","curl: local rotation"],["Δ","拉普拉斯算子","Laplacian"]],
+ "ode": [["y","待求的狀態","unknown state"],["ẏ","y 對時間 t 的導數","time derivative of y"],["f","給定狀態如何變化的函數","function that gives the rate of change"],["t₀, y₀","初始時間與初始狀態","initial time and initial state"]],
+ "jacobian": [["J","Jacobian：向量函數的一階導數矩陣","Jacobian: first derivatives of a vector function"],["H","Hessian：純量函數的二階導數矩陣","Hessian: second derivatives of a scalar function"],["fᵢ","第 i 個輸出分量","i-th output component"],["xⱼ","第 j 個輸入變數","j-th input variable"]],
+ "lsq": [["A⁺","A 的 Moore–Penrose 偽逆","Moore–Penrose pseudoinverse of A"],["Ax−b","殘差","residual"],["xₘᵢₙ₋ₙₒᵣₘ","最小平方解中長度最短者","shortest of all least-squares solutions"]],
+ "euler": [["q","位置","position"],["v","速度","velocity"],["a","加速度","acceleration"],["y","一般 ODE 的狀態，例如 y = (q,v)","state of a general ODE, e.g. y = (q,v)"],["f","狀態的變化率，ẏ = f(t,y)","rate of change of the state, ẏ = f(t,y)"],["h","時間步長","time step"],["n, n+1","目前與下一個時間步；半隱式用新速度 vₙ₊₁ 更新位置","current / next step; semi-implicit updates position with the new velocity vₙ₊₁"]],
+ "stability": [["h","時間步長","time step"],["λ","測試方程 ẏ = λy 的係數（可為複數）","coefficient of the test equation ẏ = λy (may be complex)"],["1 + hλ","每一步的放大倍率","growth factor per step"]],
+ "lagrange": [["f","要最小化的目標函數","objective to minimize"],["gᵢ","不等式約束，需滿足 gᵢ ≤ 0","inequality constraint, gᵢ ≤ 0"],["λᵢ","約束 gᵢ 的乘數","multiplier for constraint gᵢ"]],
+ "variational": [["L","拉格朗日量，力學中為動能減位能","Lagrangian; in mechanics, kinetic minus potential energy"],["q","廣義座標（位置）","generalized coordinate (position)"],["q̇","廣義速度","generalized velocity"]],
+ "ik": [["q","關節變數，例如關節角","joint variables, e.g. joint angles"],["Δq","關節的微小變化","small joint change"],["Δx","末端執行器的微小位移","small end-effector displacement"],["J(q)","目前關節組態下的 Jacobian","Jacobian at the current configuration"]],
+ "pde": [["u","待求的場，例如溫度","unknown field, e.g. temperature"],["α","擴散係數","diffusivity"],["Δ","空間的拉普拉斯算子","spatial Laplacian"]],
+ "fd": [["uᵢ","第 i 個格點上的函數值","value at grid point i"],["h","格點間距","grid spacing"],["u″ᵢ","格點 i 上的二階導數","second derivative at grid point i"]],
+ "fem": [["Ω","求解區域","problem domain"],["u","待求解；在 Ku = f 中為節點係數","unknown solution; nodal coefficients in Ku = f"],["v","測試函數（不是速度）","test function (not velocity)"],["f","源項；在 Ku = f 中為負載向量","source term; load vector in Ku = f"],["K","剛度矩陣","stiffness matrix"]],
+ "prob": [["x","想推估的未知量","unknown quantity to infer"],["z","觀測資料","observation"],["p(x)","先驗：觀測前的信念","prior: belief before observing"],["p(z|x)","似然","likelihood"],["p(x|z)","後驗：觀測後的信念","posterior: belief after observing"],["p(z)","證據（正規化常數）","evidence (normalizing constant)"]],
+ "gauss": [["μ","平均值向量","mean vector"],["Σ","共變異數矩陣（不是加總）","covariance matrix (not a sum)"],["E[·]","期望值","expected value"],["𝒩","高斯（常態）分布","Gaussian (normal) distribution"]],
+ "covprop": [["Σₓ, Σᵧ","輸入、輸出的共變異數","input / output covariance"],["μₓ","輸入的平均值","input mean"],["J","f 在 μₓ 處的 Jacobian","Jacobian of f at μₓ"]],
+ "map": [["x̂","估計值","estimate"],["z","觀測資料","observation"],["p(z|x)","似然；只最大化此項即為 MLE","likelihood; maximizing it alone gives MLE"],["p(x)","先驗","prior"]],
+ "nls": [["x̂","最佳估計值","optimal estimate"],["rᵢ(x)","第 i 筆觀測的殘差","residual of measurement i"],["Σᵢ⁻¹","第 i 筆觀測共變異數的逆，作為權重；開頭的 Σᵢ 則是加總","inverse covariance of measurement i, used as the weight; the leading Σᵢ is a sum"]],
+ "gn": [["r","殘差向量","residual vector"],["J","殘差對參數的 Jacobian","Jacobian of the residuals"],["W","權重矩陣","weight matrix"],["δ","本次迭代的參數更新量","parameter update for this iteration"],["λ","LM 阻尼係數","LM damping factor"]],
+ "robust": [["r","殘差","residual"],["δ","門檻：超過後由平方改為線性","threshold where quadratic becomes linear"],["ρδ","Huber 損失函數","Huber loss function"]],
+ "lie": [["G","李群","Lie group"],["g, h","群中的元素","elements of the group"],["g⁻¹","g 的逆元","inverse of g"],["Lᵍ","以 g 左乘的左平移映射","left translation: multiply by g on the left"]],
+ "so": [["n","空間維度（2 或 3）","space dimension (2 or 3)"],["R","旋轉矩陣","rotation matrix"],["det R = 1","排除鏡射，只留旋轉","excludes reflections, keeps rotations"]],
+ "se": [["Rᵢ","第 i 個變換的旋轉","rotation of transform i"],["tᵢ","第 i 個變換的平移","translation of transform i"]],
+ "liealg": [["𝔤","李群 G 的李代數","Lie algebra of the group G"],["TₑG","G 在單位元 e 的切空間","tangent space of G at the identity e"],["[X,Y]","李括號","Lie bracket"],["𝔰𝔬(3)","SO(3) 的李代數：3×3 反對稱矩陣","Lie algebra of SO(3): 3×3 skew-symmetric matrices"],["ω","ℝ³ 向量，例如角速度","vector in ℝ³, e.g. angular velocity"],["ω̂","ω 對應的反對稱矩陣","skew-symmetric matrix of ω"]],
+ "exp": [["X","李代數元素","Lie algebra element"],["ω","旋轉向量：方向為轉軸，長度為角度","rotation vector: direction is the axis, length is the angle"],["ω̂","ω 對應的反對稱矩陣","skew-symmetric matrix of ω"],["∨","把反對稱矩陣還原成向量","maps a skew-symmetric matrix back to a vector"],["R","旋轉矩陣","rotation matrix"]],
+ "pose": [["T","位姿（旋轉與平移）","pose (rotation and translation)"],["T′","擾動後的位姿","perturbed pose"],["δξ","微小擾動向量（平移與旋轉）","small perturbation vector (translation and rotation)"],["ˆ","把向量轉成李代數矩陣","maps a vector to a Lie algebra matrix"],["Tᵢⱼ","從 i 看 j 的相對位姿","pose of j relative to i"]],
+ "project": [["s","尺度因子（深度）","scale factor (depth)"],["u, v","像素座標","pixel coordinates"],["K","相機內參矩陣","camera intrinsic matrix"],["[R|t]","相機外參：世界到相機的旋轉與平移","extrinsics: world-to-camera rotation and translation"],["X, Y, Z","世界座標中的 3D 點","3D point in world coordinates"]],
+ "pnp": [["T̂","估計的相機位姿","estimated camera pose"],["uᵢ","觀測到的像素座標","observed pixel coordinates"],["Pᵢ","已知的 3D 點","known 3D point"],["K","相機內參矩陣","camera intrinsic matrix"],["π","透視投影（除以深度）","perspective projection (divide by depth)"]],
+ "epipolar": [["u₁, u₂","同一點在兩張影像中的齊次像素座標","homogeneous pixels of the same point in two images"],["F","基礎矩陣","fundamental matrix"],["P₁, P₂","兩台相機的投影矩陣","projection matrices of the two cameras"],["X","待求的 3D 點","3D point to recover"],["∼","相差一個尺度下相等","equal up to scale"]],
+ "icp": [["pᵢ","來源點雲的點","source point"],["qⱼ₍ᵢ₎","與 pᵢ 配對的目標點","target point matched to pᵢ"],["R, t","待求的旋轉與平移","rotation and translation to solve for"]],
+ "factor": [["X","所有待估變數","all unknown variables"],["Z","所有觀測","all measurements"],["φₖ","第 k 個因子","k-th factor"],["Xₖ","因子 k 連到的變數","variables connected to factor k"],["H","近似 Hessian，通常稀疏","approximate Hessian, usually sparse"],["J, W","殘差的 Jacobian 與權重矩陣","residual Jacobian and weight matrix"]],
+ "posegraph": [["Tᵢ, Tⱼ","節點 i、j 的位姿","poses of nodes i and j"],["Zᵢⱼ","量測到的相對位姿","measured relative pose"],["rᵢⱼ","量測與估計的位姿誤差","error between measured and estimated pose"],["Wᵢⱼ","資訊矩陣（權重）","information matrix (weight)"],["∨","把李代數矩陣還原成向量","maps a Lie algebra matrix back to a vector"]],
+ "ba": [["Tᵢ","第 i 台相機的位姿","pose of camera i"],["Pⱼ","第 j 個 3D 點","3D point j"],["uᵢⱼ","相機 i 觀測到點 j 的像素座標","pixel where camera i observes point j"],["Kᵢ","相機 i 的內參矩陣","intrinsic matrix of camera i"],["π","透視投影","perspective projection"],["ρ","穩健損失函數","robust loss function"]],
+ "ekf": [["P","狀態估計的共變異數","state estimate covariance"],["P⁻","預測後、更新前的共變異數","covariance after prediction, before update"],["F","狀態轉移的 Jacobian","state transition Jacobian"],["Q","過程雜訊共變異數","process noise covariance"],["H","觀測模型的 Jacobian","measurement model Jacobian"],["R","觀測雜訊共變異數（不是旋轉）","measurement noise covariance (not a rotation)"],["K","卡爾曼增益（不是相機內參）","Kalman gain (not camera intrinsics)"]],
+ "rv": [["X","隨機變數","random variable"],["x","X 的某個取值","a specific value of X"],["Fₓ","累積分布函數 CDF","cumulative distribution function (CDF)"],["fₓ","機率密度函數 PDF","probability density function (PDF)"]],
+ "moment": [["E[X]","期望值（平均）","expected value (mean)"],["Var(X)","變異數（離散程度）","variance (spread)"],["fₓ","X 的機率密度函數","probability density function of X"]],
+ "markov": [["xₖ","時刻 k 的狀態","state at time k"],["x₀:ₖ₋₁","從時刻 0 到 k−1 的所有狀態","all states from time 0 to k−1"]],
+ "bayesfilter": [["xₖ","時刻 k 的狀態","state at time k"],["zₖ","時刻 k 的觀測","measurement at time k"],["z₁:ₖ","到時刻 k 為止的所有觀測","all measurements up to time k"],["p⁻(xₖ)","預測分布（尚未用 zₖ）","predicted belief (before using zₖ)"],["p(xₖ|xₖ₋₁)","運動模型","motion model"],["p(zₖ|xₖ)","觀測模型","measurement model"]],
+ "clt": [["X̄ₙ","n 個樣本的平均","mean of n samples"],["μ, σ²","母體的平均值與變異數","population mean and variance"],["⇒","依分布收斂","converges in distribution"],["𝒩","常態分布","normal distribution"]],
+ "group": [["a, b, c, g","群中的元素","elements of the group"],["e","單位元（不是自然常數）","identity element (not Euler’s number)"],["g⁻¹","g 的逆元","inverse of g"]],
+ "manifold": [["M","流形","manifold"],["U","M 上的一塊開集","open subset of M"],["φ","座標圖：把 U 對應到 ℝⁿ","chart: maps U to ℝⁿ"],["TₚM","M 在點 p 的切空間","tangent space of M at p"],["≅","同構","isomorphic to"]],
+ "ortho": [["⟨f,g⟩","函數的內積；等於 0 表示正交","inner product of functions; 0 means orthogonal"],["ḡ","g 的複數共軛","complex conjugate of g"]],
+ "fourierseries": [["cₙ","第 n 個諧波的複數係數","complex coefficient of harmonic n"],["T","週期","period"],["ω₀","基本角頻率","fundamental angular frequency"],["i","虛數單位","imaginary unit"]],
+ "fouriertransform": [["f(t)","時域訊號","time-domain signal"],["F(ω)","頻域表示（頻譜）","frequency-domain representation (spectrum)"],["ω","角頻率","angular frequency"],["i","虛數單位","imaginary unit"]],
+ "convolution": [["*","卷積（不是乘法）","convolution (not multiplication)"],["τ","積分用的時間位移","time shift being integrated over"],["ℱ","傅立葉轉換","Fourier transform"],["F, G","f、g 的傅立葉轉換","Fourier transforms of f and g"]],
+ "dft": [["x[n]","第 n 個時域樣本","n-th time-domain sample"],["X[k]","第 k 個頻率成分","k-th frequency component"],["N","樣本總數","number of samples"],["i","虛數單位","imaginary unit"]],
+ "fft": [["W","旋轉因子","twiddle factor"],["E[k]","偶數索引樣本的 DFT","DFT of the even-indexed samples"],["O[k]","奇數索引樣本的 DFT","DFT of the odd-indexed samples"],["N","樣本總數（偶數）","number of samples (even)"]],
+ "sampling": [["fₛ","取樣頻率","sampling frequency"],["B","訊號的最高頻率","highest frequency in the signal"],["x[n]","第 n 個樣本","n-th sample"]]
+});
 const t=(zh,en)=>language==="zh"?zh:en;
 const nodeName=n=>t(n.name,enNames[n.id]||n.name);
 const branchName=b=>t(b,enBranches[b]||b);
@@ -301,6 +357,12 @@ function detail(){
  const f=E("div",undefined,"formula-box");f.append(E("div",formulaText(n).replace(/[;；]\s*/g,"\n"),"formula"));
  const close=button("✕",()=>{aside.hidden=true;},"detail-close");close.setAttribute("aria-label",t("關閉公式詳情","Close formula"));
  aside.replaceChildren(close,E("p",branchName(n.branch),"eyebrow"),title,f);
+ const notes=symbolNotes[n.id];
+ if(notes){
+  const list=E("dl",undefined,"symbols");list.setAttribute("aria-label",t("符號說明","Symbols"));
+  for(const [symbol,zh,en] of notes)list.append(E("dt",symbol),E("dd",t(zh,en)));
+  aside.append(list);
+ }
  const wiki=E("a",t("Wikipedia 維基百科","Wikipedia"),"wiki-link");
  wiki.href=wikipediaLinks[n.id];wiki.target="_blank";wiki.rel="noopener noreferrer";
  wiki.setAttribute("aria-label",t("在維基百科閱讀 "+nodeName(n)+"（新分頁）","Read about "+nodeName(n)+" on Wikipedia (new tab)"));aside.append(wiki);

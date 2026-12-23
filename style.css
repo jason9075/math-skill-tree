@@ -39,3 +39,6 @@ main.wrap{padding-top:10px}
 button:disabled{opacity:.45;cursor:default}
 
 .wiki-link{display:inline-flex;align-items:center;margin-top:12px;color:var(--aqua);font-size:.88rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}.wiki-link:hover{color:var(--gold)}.wiki-link:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:2px}
+
+.symbols{display:grid;grid-template-columns:minmax(1.6rem,max-content) minmax(0,1fr);gap:4px 12px;margin:10px 0 0;padding:0 9px;font-size:.84rem;line-height:1.45}
+.symbols dt{color:var(--gold);font:1rem/1.35 'Cambria Math',Georgia,serif;white-space:nowrap}.symbols dd{margin:0;color:#d3dce9}
