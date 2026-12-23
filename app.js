@@ -249,7 +249,7 @@ function graph(){
  const route=ancestors(selected).add(selected), next=new Set(successors(selected)), tiers=new Map();
  for(const n of ordered){if(routeOnly&&!route.has(n.id)&&!next.has(n.id))continue;const lv=levels.get(n.id);if(!tiers.has(lv))tiers.set(lv,[]);tiers.get(lv).push(n);}
  const rows=[...tiers.entries()].reverse(), maxCount=Math.max(...rows.map(r=>r[1].length));
- const dx=190,dy=155,W=166;
+ const dx=190,dy=200,W=166;
  worldW=Math.max(700,maxCount*dx+116);worldH=Math.max(380,rows.length*dy+56);
  root.style.width=worldW+"px";root.style.height=worldH+"px";
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.classList.add("wires");svg.setAttribute("viewBox","0 0 "+worldW+" "+worldH);svg.setAttribute("aria-hidden","true");root.append(svg);
