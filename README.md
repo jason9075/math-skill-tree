@@ -27,16 +27,17 @@ No package manager, build step, server-side code, or API key is required.
 ```sh
 git clone https://github.com/jason9075/math-skill-tree.git
 cd math-skill-tree
-python3 -m http.server 8000
+just dev
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in a modern browser.
+Open [http://localhost:8080](http://localhost:8080) in a modern browser. Without [just](https://github.com/casey/just), run `python3 -m http.server 8080` instead.
 
 ## Project structure
 
 - `index.html` — application shell and controls
 - `style.css` — Nord theme and responsive layout
 - `app.js` — skill definitions, prerequisite graph, layout algorithm, translations, and interactions
+- `Justfile` — local development command (`just dev`)
 - `.nojekyll` — serves the static files as-is on GitHub Pages
 
 All data and interactions run client-side. Mastery and language preferences use browser local storage; they do not sync between devices or different website origins.
