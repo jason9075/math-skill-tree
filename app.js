@@ -182,7 +182,68 @@ function button(txt,onClick,cls){
 let mastered=new Set();
 try{mastered=new Set(JSON.parse(localStorage.getItem("math-skill-tree-v1")||"[]").filter(id=>byId.has(id)));}catch{}
 let selected=byId.has(decodeURIComponent(location.hash.slice(1)))?decodeURIComponent(location.hash.slice(1)):"taylor";
-let view="graph";
+const mobileWidth=matchMedia("(max-width: 680px)");
+let mobileView="browse";
+let mobileDetailTrigger=null;
+function browsing(){return mobileWidth.matches&&mobileView==="browse";}
+function closeDetail(){
+ el("detail").hidden=true;
+ if(mobileWidth.matches&&mobileDetailTrigger){
+  const {id,source}=mobileDetailTrigger;
+  const root=el(source);
+  const target=root?.querySelector('[data-id="'+id+'"]')||el("detailButton");
+  if(!target.closest("[hidden]"))target.focus({preventScroll:true});
+ }
+ mobileDetailTrigger=null;
+}
+function switchMobileView(view,align=false){
+ mobileView=view;
+ render();
+ if(view==="tree"&&align){
+  const node=el("graph").querySelector('[data-id="'+selected+'"]');
+  if(node){
+   changeZoom(Math.max(1,.71/base));centerNode(selected);
+   el("graphPanel").scrollIntoView({block:"start"});
+  }
+ }
+}
+function mobileCatalog(){
+ const isMobile=mobileWidth.matches, browse=browsing(), catalog=el("mobileCatalog");
+ el("mobileViews").hidden=!isMobile;
+ el("mobileViews").setAttribute("aria-label",t("瀏覽方式","Skill view"));
+ el("mobileBrowse").textContent=t("按課程","Browse");
+ el("mobileTree").textContent=t("技能樹","Skill tree");
+ el("mobileBrowse").setAttribute("aria-pressed",String(browse));
+ el("mobileTree").setAttribute("aria-pressed",String(!browse));
+ el("graphPanel").hidden=browse;
+ catalog.hidden=!browse;
+ if(!browse){catalog.replaceChildren();return;}
+ catalog.setAttribute("aria-label",t("瀏覽技能","Browse skills"));
+ const ofInterest=ordered.filter(matches);
+ const count=E("p",ofInterest.length+t(" 個技能"," skills"),"catalog-count");
+ count.setAttribute("role","status");
+ catalog.replaceChildren(count);
+ if(!ofInterest.length){catalog.append(E("p",t("沒有符合的技能。試試其他關鍵字或課程。","No matching skills. Try another search or course."),"catalog-empty"));return;}
+ for(const branch of branches){
+  const skills=ofInterest.filter(n=>n.branch===branch);
+  if(!skills.length)continue;
+  const group=E("section",undefined,"catalog-course");
+  group.append(E("h2",branchName(branch)));
+  for(const n of skills){
+   const done=mastered.has(n.id);
+   const b=button("",()=>{mobileDetailTrigger={id:n.id,source:"mobileCatalog"};pick(n.id,true);},"catalog-skill"+(done?" is-mastered":"")+(n.id===selected?" is-selected":""));
+   b.dataset.id=n.id;
+   b.style.setProperty("--branch-color",palette[n.branch]||"#88c0d0");
+   b.setAttribute("aria-label",nodeName(n)+(done?t("，已掌握",", mastered"):""));
+   const icon=E("span",emoji[n.id]||"✦","catalog-emblem");
+   const indicator=E("span",done?"✓":"›","catalog-indicator");
+   icon.setAttribute("aria-hidden","true");indicator.setAttribute("aria-hidden","true");
+   b.append(icon,E("span",nodeName(n),"catalog-label"),indicator);
+   group.append(b);
+  }
+  catalog.append(group);
+ }
+}
 for(const label of branches){const o=E("option",label);o.value=label;el("branch").append(o);}
 function ancestors(id,set=new Set()){
  for(const d of byId.get(id).deps)if(!set.has(d)){set.add(d);ancestors(d,set);}
@@ -346,16 +407,36 @@ el("detailButton").onclick=()=>{el("detail").hidden=!el("detail").hidden;detail(
 el("zoomIn").onclick=()=>changeZoom(zoom*1.3);
 el("zoomOut").onclick=()=>changeZoom(zoom/1.3);
 el("zoomFit").onclick=fit;
-let drag=null;
-viewport.addEventListener("pointerdown",e=>{if(e.target.closest("button")||zoom<=1)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,panX,panY};viewport.setPointerCapture(e.pointerId);viewport.classList.add("dragging");});
-viewport.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;panX=drag.panX+e.clientX-drag.x;panY=drag.panY+e.clientY-drag.y;place();});
+let drag=null, blockGraphClick=false;
+viewport.addEventListener("pointerdown",e=>{
+ blockGraphClick=false;
+ const onNode=Boolean(e.target.closest("button"));
+ if(zoom<=1||(onNode&&!mobileWidth.matches))return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,panX,panY,pending:onNode};
+ if(!onNode){viewport.setPointerCapture(e.pointerId);viewport.classList.add("dragging");}
+});
+viewport.addEventListener("pointermove",e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(drag.pending){
+  if(Math.hypot(dx,dy)<8)return;
+  drag.pending=false;blockGraphClick=true;
+  viewport.setPointerCapture(e.pointerId);viewport.classList.add("dragging");
+ }
+ panX=drag.panX+dx;panY=drag.panY+dy;place();
+});
+viewport.addEventListener("click",e=>{
+ if(!blockGraphClick||e.detail===0)return;
+ blockGraphClick=false;e.preventDefault();e.stopPropagation();
+},true);
 function endDrag(){drag=null;viewport.classList.remove("dragging");}
-viewport.addEventListener("pointerup",endDrag);viewport.addEventListener("pointercancel",endDrag);
+viewport.addEventListener("pointerup",endDrag);
+viewport.addEventListener("pointercancel",endDrag);
 function detail(){
  const n=byId.get(selected),aside=el("detail");
  const title=E("h2",(emoji[n.id]||"🔹")+" "+nodeName(n));title.tabIndex=-1;
  const f=E("div",undefined,"formula-box");f.append(E("div",formulaText(n).replace(/[;；]\s*/g,"\n"),"formula"));
- const close=button("✕",()=>{aside.hidden=true;},"detail-close");close.setAttribute("aria-label",t("關閉公式詳情","Close formula"));
+ const close=button("✕",closeDetail,"detail-close");close.setAttribute("aria-label",t("關閉公式詳情","Close formula"));
  aside.replaceChildren(close,E("p",branchName(n.branch),"eyebrow"),title,f);
  const notes=symbolNotes[n.id];
  if(notes){
@@ -372,13 +453,19 @@ function detail(){
   try{localStorage.setItem("math-skill-tree-v1",JSON.stringify([...mastered]));}catch{}
   render();el("detail").querySelector(".master-toggle").focus({preventScroll:true});
  },"master-toggle");control.setAttribute("aria-pressed",String(done));aside.append(control);
+ if(browsing()){
+  aside.append(button(t("在技能樹查看","Show in skill tree"),()=>{
+   closeDetail();switchMobileView("tree",true);el("mobileTree").focus({preventScroll:true});
+  },"show-in-tree"));
+ }
 }
 function render(){
  staticText();
  el("progress").textContent=mastered.size+" / "+nodes.length+t(" 已掌握"," mastered");
- graph();
+ mobileCatalog();
+ if(!browsing())graph();
  const filter=el("search").value.trim()||el("branch").value, results=el("searchResults");
- results.hidden=!filter||view!=="graph";results.replaceChildren();
+ results.hidden=!filter||browsing();results.replaceChildren();
  if(!results.hidden){const set=ordered.filter(matches);results.append(E("span",set.length+t(" 個相符節點："," matching skills:"),"muted"));for(const n of set)results.append(button(nodeName(n),()=>pick(n.id,true,true)));}
  detail();
 }
@@ -386,6 +473,16 @@ function render(){
 el("langEN").onclick=()=>setLanguage("en");el("langZH").onclick=()=>setLanguage("zh");
 el("search").addEventListener("input",render);
 el("branch").addEventListener("change",render);
+el("mobileBrowse").onclick=()=>switchMobileView("browse");
+el("mobileTree").onclick=()=>switchMobileView("tree",true);
+mobileWidth.addEventListener("change",render);
+el("graph").addEventListener("click",event=>{
+ const node=event.target.closest(".node");
+ if(mobileWidth.matches&&node)mobileDetailTrigger={id:node.dataset.id,source:"graph"};
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&mobileWidth.matches&&!el("detail").hidden)closeDetail();
+});
 render();
 
 

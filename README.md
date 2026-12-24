@@ -10,6 +10,7 @@ An interactive, game-inspired map of the mathematics behind robotics, physics si
 - Bottom-up progression: select any node to highlight its prerequisites and subsequent skills.
 - Compact formula cards with a relevant Wikipedia article for every skill, course filters, bilingual search, and adjustable zoom.
 - Symbol legends on formula cards that say what each symbol stands for, such as position versus velocity.
+- On phones, browse skills by course or switch to the interactive tree. Formula cards open as readable bottom sheets.
 - Nord-inspired dark theme with emoji-based skill icons.
 - English by default, with a Traditional Chinese language toggle.
 - Mark skills as mastered; progress is saved locally in your browser.
